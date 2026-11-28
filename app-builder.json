@@ -1,23 +1,36 @@
 {
-  "package_name": "meshzero",
-  "version": "0.3.5",
-  "app_name": "MeshZero",
-  "bin_name": "meshzero",
+  "package_name": "zeromesh",
+  "version": "0.4.0",
+  "app_name": "ZeroMesh",
+  "bin_name": "zeromesh",
   "description": "Cliente Meshtastic para la CardputerZero con Cap LoRa-1262",
   "store": {
-    "summary": "Chat Meshtastic LoRa sin Internet: canales, mensajes privados y nodos",
-    "description": "MeshZero convierte la CardputerZero con el Cap LoRa-1262 en un comunicador Meshtastic: chats de canal y privados con confirmacion de entrega, lista de nodos con señal y distancia, y estado de GPS y bateria. Instala tambien la configuracion de meshtasticd para el Cap (pines, alimentacion y GPS).",
-    "categories": ["Radio & Comms"],
-    "screenshots": ["screenshots/chats.png", "screenshots/conversation.png",
-                    "screenshots/nodes.png", "screenshots/status.png"],
+    "summary": "Off-grid Meshtastic chat for CardputerZero + Cap LoRa-1262",
+    "description": "ZeroMesh turns the CardputerZero with the Cap LoRa-1262 into an off-grid Meshtastic messenger: channel and direct chats with delivery receipts, a node list with signal and distance, GPS and battery status, quick replies and private channels shared by QR. Requires meshtasticd; a setup script for the Cap LoRa-1262 is included.",
+    "categories": [
+      "Radio & Comms"
+    ],
+    "screenshots": [
+      "screenshots/chats.png",
+      "screenshots/conversation.png",
+      "screenshots/nodes.png",
+      "screenshots/status.png"
+    ],
     "icon": "packaging/icon_256.png",
     "license": "MIT",
     "source_repo": "https://github.com/y4c0m457er/meshzero",
-    "author": { "github": "y4c0m457er", "display_name": "yacomaster" },
-    "share_code": "MZRO",
+    "author": {
+      "github": "y4c0m457er",
+      "display_name": "yacomaster"
+    },
+    "share_code": "ZMSH",
     "permissions": {
-      "camera": false, "microphone": false, "imu": false, "network": true,
-      "additional_hardware": true, "background_service": true,
+      "camera": false,
+      "microphone": false,
+      "imu": false,
+      "network": true,
+      "additional_hardware": true,
+      "background_service": true,
       "external_display": false
     },
     "locales": {}

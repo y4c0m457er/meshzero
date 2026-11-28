@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MeshZero - cliente Meshtastic para la pantalla de la M5Stack CardputerZero.
+"""ZeroMesh - cliente Meshtastic para la pantalla de la M5Stack CardputerZero.
 
 Dibuja directamente en /dev/fb0 (320x170, RGB565), lee el teclado TCA8418 por
 evdev y habla con meshtasticd por TCP (localhost:4403).
@@ -31,8 +31,8 @@ try:
 except ImportError:  # pragma: no cover - fallback lento
     np = None
 
-APP_NAME = "MeshZero"
-VERSION = "0.3.5"
+APP_NAME = "ZeroMesh"
+VERSION = "0.4.0"
 
 # ---------------------------------------------------------------- aspecto ---
 W, H = 320, 170
@@ -408,7 +408,13 @@ class PngDisplay:
 
 # ------------------------------------------------------------------ datos ---
 HIST_DIR = os.path.join(os.path.expanduser("~"), ".local", "share",
-                        "meshzero")
+                        "zeromesh")
+_OLD_DIR = os.path.join(os.path.expanduser("~"), ".local", "share", "meshzero")
+if not os.path.exists(HIST_DIR) and os.path.isdir(_OLD_DIR):
+    try:  # conservar el historial de cuando la app se llamaba MeshZero
+        os.rename(_OLD_DIR, HIST_DIR)
+    except OSError:
+        pass
 HIST_FILE = os.path.join(HIST_DIR, "history.json")
 MAX_PER_CONV = 200
 MAX_TEXT_BYTES = 200
@@ -501,7 +507,7 @@ class Beeper:
     def __init__(self):
         import shutil
         self.aplay = shutil.which("aplay")
-        self.path = os.path.join("/tmp", f"meshzero_beep2_{os.getuid()}.wav")
+        self.path = os.path.join("/tmp", f"zeromesh_beep_{os.getuid()}.wav")
         self.last = 0.0
         self.good = None
         if not os.path.exists(self.path):
@@ -1734,7 +1740,9 @@ def main(argv):
                 dirty = True
             elif (not backlight.is_off and to and not keytest
                   and t - activity["t"] > to):
-                backlight.off()
+                if not backlight.off():
+                    # sin permiso sobre la retroiluminacion: al menos negro
+                    app.display.show(Image.new("RGB", (W, H), (0, 0, 0)))
             if not backlight.is_off and (dirty or t - last_draw > 5):
                 app.display.show(app.render())
                 last_draw = t

@@ -1,4 +1,4 @@
-# MeshZero: Cap LoRa-1262 en la M5Stack CardputerZero
+# ZeroMesh: Cap LoRa-1262 en la M5Stack CardputerZero
 # Pines segun la etiqueta del Cap (fila "Zero").
 Lora:
   Module: sx1262

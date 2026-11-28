@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-APPDIR=/usr/share/APPLaunch/apps/meshzero
+APPDIR=/usr/share/APPLaunch/apps/zeromesh
 
 # Pantalla (video) y teclado (input) para los usuarios normales
 for u in $(getent passwd | awk -F: '$3>=1000 && $3<60000 {print $1}'); do
@@ -21,16 +21,11 @@ if [ ! -x "$APPDIR/venv/bin/python3" ]; then
     python3 -m venv --system-site-packages "$APPDIR/venv" || true
 fi
 if [ -x "$APPDIR/venv/bin/pip" ] && ! "$APPDIR/venv/bin/python3" -c "import meshtastic" 2>/dev/null; then
-    echo "MeshZero: instalando la libreria meshtastic (necesita Internet)..."
+    echo "ZeroMesh: instalando la libreria meshtastic (necesita Internet)..."
     if ! "$APPDIR/venv/bin/pip" install --quiet --disable-pip-version-check "meshtastic>=2.5"; then
-        echo "MeshZero: AVISO no se pudo instalar 'meshtastic'. Con Internet, ejecuta:" >&2
+        echo "ZeroMesh: AVISO no se pudo instalar 'meshtastic'. Con Internet, ejecuta:" >&2
         echo "  sudo $APPDIR/venv/bin/pip install meshtastic" >&2
     fi
 fi
 
-# Aplicar la configuracion del Cap LoRa a meshtasticd
-if command -v systemctl >/dev/null 2>&1; then
-    systemctl daemon-reload || true
-    systemctl try-restart meshtasticd.service || true
-fi
 exit 0
