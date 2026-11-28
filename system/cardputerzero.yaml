@@ -1,0 +1,12 @@
+# MeshZero: Cap LoRa-1262 en la M5Stack CardputerZero
+# Pines segun la etiqueta del Cap (fila "Zero").
+Lora:
+  Module: sx1262
+  spidev: spidev0.1
+  Busy: 22
+  IRQ: 23
+  Reset: 26
+  DIO2_AS_RF_SWITCH: true
+  DIO3_TCXO_VOLTAGE: 3.0
+GPS:
+  SerialPath: /dev/ttyS0

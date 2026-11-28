@@ -1,0 +1,2 @@
+# MeshZero: permite al grupo video apagar/encender la retroiluminacion
+SUBSYSTEM=="backlight", ACTION=="add", RUN+="/bin/sh -c 'chgrp video /sys%p/brightness /sys%p/bl_power; chmod g+w /sys%p/brightness /sys%p/bl_power'"
